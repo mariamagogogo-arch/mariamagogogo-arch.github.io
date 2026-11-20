@@ -24,7 +24,7 @@ let expanded=new Set();
 const formatTime=value=>new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date(value));
 const persist=()=>write(stateKey,local);
 function attach(actions){app.querySelectorAll('[data-action]').forEach(button=>button.onclick=()=>actions[button.dataset.action]?.(button));}
-function nav(){document.getElementById('nav').innerHTML=`<span class="nav-label">${role==='child'?'孩子练习端'+(isDemo?' · 同步演示':''):'家长查看端'} · ${localOnly?'本机记录':'周末小练2'}${localOnly?` <a href="./?local=1&role=${role==='child'?'parent':'child'}">${role==='child'?'查看练习记录':'返回练习'}</a>`:''}</span>`;}
+function nav(){if(location.hostname.endsWith('github.io')){const brand=document.querySelector('.brand');brand.href='../';brand.setAttribute('aria-label','返回学习首页');}document.getElementById('nav').innerHTML=`<span class="nav-label">${location.hostname.endsWith('github.io')?'<a href="../math/">数学练习馆</a> · ':''}${role==='child'?'孩子练习端'+(isDemo?' · 同步演示':''):'家长查看端'} · ${localOnly?'本机记录':'周末小练2'}${localOnly?` <a href="./?local=1&role=${role==='child'?'parent':'child'}">${role==='child'?'查看练习记录':'返回练习'}</a>`:''}</span>`;}
 async function api(path,options={}){
   const response=await fetch(apiBase?apiBase.replace(/\/$/,'')+'/'+path:'/api/'+path,{...options,headers:{'Content-Type':'application/json',...(credential?{Authorization:'Bearer '+credential}:{}),...options.headers}});
   const result=await response.json();
