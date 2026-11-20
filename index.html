@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f1f4f8">
 <title>五年级学习小站</title>
 <style>
-/* 四个入口各用自己练习页的主色：语文朱红、数学薄荷绿、英语藏青、讲解视频紫 */
+/* 科目入口：语文朱红、数学薄荷绿、英语藏青 */
 :root {
   --bg: #f1f4f8;
   --card: #ffffff;
@@ -102,7 +102,7 @@ a.sub-card:focus-visible { outline: 3px solid var(--c); outline-offset: 2px; }
   <header>
     <div class="date" id="date"></div>
     <h1>今天学点什么？</h1>
-    <p class="sub">点下面的任务直接开始，做完自动打勾。</p>
+    <p class="sub">先选科目，再选今天要练的内容。</p>
   </header>
 
   <section class="week" aria-label="本周学习">
@@ -111,16 +111,14 @@ a.sub-card:focus-visible { outline: 3px solid var(--c); outline-offset: 2px; }
   </section>
 
   <section class="todo" id="todo-box" aria-label="今天的任务">
-    <h2 id="todo-h">今天的任务</h2>
+    <h2 id="todo-h">语文小任务</h2>
     <ul id="todo"></ul>
-    <p class="cheer" role="status">今天的任务全部完成了，真棒！明天继续。</p>
+    <p class="cheer" role="status">今天的语文小任务完成了，真棒！</p>
   </section>
 
   <a class="sub-card zh" href="zi/"><span class="ico">字</span><span class="txt"><b>语文 · 错别字本</b><small>记下写错的字，按时复习</small><span class="st" id="st-zh"></span></span><span class="arrow">›</span></a>
-  <a class="sub-card math" href="weekend-area/"><span class="ico num">△</span><span class="txt"><b>周末面积练习</b><small>老师的周末小练2 · 分四站完成</small><span class="st">开始练习或继续上次进度</span></span><span class="arrow">›</span></a>
-  <a class="sub-card math" href="math/"><span class="ico num">数</span><span class="txt"><b>数学 · 练习馆</b><small>周末练习、每日5题、单元和错题训练</small><span class="st" id="st-math"></span></span><span class="arrow">›</span></a>
+  <a class="sub-card math" href="math/"><span class="ico num">数</span><span class="txt"><b>数学</b><small>按日期查看新增练习 · 计算与讲解</small><span class="st" id="st-math"></span></span><span class="arrow">›</span></a>
   <a class="sub-card en" href="w5-words/"><span class="ico en">Aa</span><span class="txt"><b>英语 · 单词闯关</b><small>五上 Unit 1–6 单词和句子</small><span class="st" id="st-en"></span></span><span class="arrow">›</span></a>
-  <a class="sub-card vid" href="videos/"><span class="ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></span><span class="txt"><b>数学 · 讲解视频</b><small>期中错题，5 个 1 分钟动画</small><span class="st" id="st-vid"></span></span><span class="arrow">›</span></a>
 
   <p class="foot">在微信收藏这个首页，以后从这里进入各科练习。<br>做题记录都保存在这台手机上。</p>
 </main>
@@ -165,7 +163,6 @@ a.sub-card:focus-visible { outline: 3px solid var(--c); outline-offset: 2px; }
 
   // ---------- 讲解视频 ----------
   var vn = 0; for (k in vids) if (vids[k]) vn++;
-  set('st-vid', vn ? '已看完 ' + vn + ' / 5 个' : '还没看，先看第 1 个');
 
   // ---------- 今天的任务：每一行都能点，直接去做 ----------
   var todo = [];
@@ -173,13 +170,12 @@ a.sub-card:focus-visible { outline: 3px solid var(--c); outline-offset: 2px; }
   else if (due) todo.push({ t: '复习错别字（还有 ' + due + ' 个）', go: '去复习', href: 'zi/', ok: false });
   else todo.push({ t: '复习错别字（今天没有要复习的）', go: '已完成', href: 'zi/', ok: true });
   todo.push({ t: '把今天写错的字记进错别字本', go: '去记录', href: 'zi/', ok: !!(ziLog[today] && ziLog[today].add) });
-  todo.push({ t: mt.n && mt.n < 5 ? '数学每日5题（已做 ' + mt.n + '/5）' : '数学每日5题', go: mt.n ? '继续做' : '去做题', href: 'math5/', ok: mt.n === 5 });
   todo.forEach(function (x) { if (x.ok) x.go = '已完成'; });
   document.getElementById('todo').innerHTML = todo.map(function (x) {
     return '<li class="' + (x.ok ? 'ok' : '') + '"><a href="' + x.href + '"><i>' + (x.ok ? CHECK : '') + '</i><span class="t">' + x.t + '</span><span class="go">' + x.go + ' ›</span></a></li>';
   }).join('');
   var allDone = todo.every(function (x) { return x.ok; });
-  if (allDone) { document.getElementById('todo-box').className = 'todo all'; set('todo-h', '今天的任务 · 全部完成'); }
+  if (allDone) { document.getElementById('todo-box').className = 'todo all'; set('todo-h', '语文小任务 · 全部完成'); }
 
   // ---------- 本周：哪天学过就点亮 ----------
   function active(d) { var l = ziLog[d]; return !!((l && (l.add || l.rev)) || mathDone(d).n > 0); }
